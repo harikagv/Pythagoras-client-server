@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pythagoras Theorem Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e3f2fd;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background-color: white;
+            width: 350px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px gray;
+        }
+
+        h1 {
+            color: #1565c0;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+            border: 1px solid gray;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #1565c0;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        button:hover {
+            background-color: #0d47a1;
+        }
+
+        .result {
+            background-color: #d4edda;
+            color: green;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        .error {
+            color: red;
+            margin-top: 15px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid gray;
+            padding: 8px;
+        }
+
+        th {
+            background-color: #1565c0;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Pythagoras Theorem</h1>
+
+    <p>Calculate the hypotenuse of a right-angle triangle.</p>
+
+    <form action="/calculate" method="POST">
+
+        <input
+            type="number"
+            name="side_a"
+            placeholder="Enter Side A"
+            step="any"
+            min="0.01"
+            required
+        >
+
+        <input
+            type="number"
+            name="side_b"
+            placeholder="Enter Side B"
+            step="any"
+            min="0.01"
+            required
+        >
+
+        <br>
+
+        <button type="submit">Calculate</button>
+
+    </form>
+
+    {% if result is defined %}
+
+    <div class="result">
+
+        <h3>Calculation Successful!</h3>
+
+        <p>Side A: {{ side_a }}</p>
+
+        <p>Side B: {{ side_b }}</p>
+
+        <h2>Hypotenuse: {{ result }}</h2>
+
+    </div>
+
+    {% endif %}
+
+    {% if error is defined %}
+
+    <div class="error">
+        {{ error }}
+    </div>
+
+    {% endif %}
+
+    <hr>
+
+    <form action="/history" method="GET">
+        <button type="submit">View History</button>
+    </form>
+
+    {% if records is defined %}
+
+    <h3>Calculation History</h3>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Side A</th>
+            <th>Side B</th>
+            <th>Hypotenuse</th>
+        </tr>
+
+        {% for row in records %}
+
+        <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.side_a }}</td>
+            <td>{{ row.side_b }}</td>
+            <td>{{ "%.2f"|format(row.hypotenuse) }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+
